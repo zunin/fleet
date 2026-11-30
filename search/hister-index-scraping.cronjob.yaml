@@ -25,7 +25,7 @@ spec:
           containers:
             - name: crawler
               # renovate: datasource=docker
-              image: ghcr.io/zunin/hister:0.20.0@sha256:b5a72db7220627f9eb3d9ad3378450b12d45883f6b336c0328d21ad85fd844d4
+              image: ghcr.io/zunin/hister:0.21.0@sha256:08c6fdb649994e0e6004b0dce09c2270182b0ea1b4b5faa51922099689fab15c
               workingDir: /hister
               env:
                 - name: ACCESS_TOKEN
