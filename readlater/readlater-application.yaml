@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/wallabag
     # renovate: datasource=docker depName=ghcr.io/zunin/wallabag
-    tag: 2.6.14@sha256:a2e52007853d559380e6031b6a8eba2ef91bdb5ef33879d3acb855cad88bf6c7
+    tag: 2.6.14@sha256:7580a7b5a43a453f5e5006a9b8138682e176922a6bf492651de3a74a5946c30c
     port: 8080
   url: "readlater.nikolaiathome.com"
   replicas: 1
