@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/hister
     # renovate: datasource=docker depName=ghcr.io/zunin/hister
-    tag: 0.20.0@sha256:b5a72db7220627f9eb3d9ad3378450b12d45883f6b336c0328d21ad85fd844d4
+    tag: 0.21.0@sha256:08c6fdb649994e0e6004b0dce09c2270182b0ea1b4b5faa51922099689fab15c
     port: 4433
   url: hister.nikolaiathome.com
   replicas: 1
