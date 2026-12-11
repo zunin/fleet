@@ -49,7 +49,7 @@ spec:
           containers:
             - name: rsgain
               # renovate: datasource=git-refs packageName=NixOS/nixpkgs ref=nixos-unstable
-              image: nixery.dev/shell/rsgain:c555305170f8bdcc9d420912c04cdf3d6d61d08c
+              image: nixery.dev/shell/rsgain:a349d4b3ce421fa2a68b233bf13609665ebf0884
               command:
                 - rsgain
               # easy mode, skip files that already have ReplayGain tags, 2 threads
