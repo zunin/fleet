@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: kitchenowl-data
+  namespace: kitchenowl
+  labels:
+    app.kubernetes.io/component: volume
+    app.kubernetes.io/app: kitchenowl
+    recurring-job.longhorn.io/source: enabled
+    recurring-job.longhorn.io/backup-kitchenowl: enabled
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: longhorn
+  resources:
+    requests:
+      storage: 2Gi
