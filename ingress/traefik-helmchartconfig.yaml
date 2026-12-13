@@ -1,0 +1,11 @@
+# k3s manages Traefik with its bundled HelmChart. Keep the controller, but
+# leave Contour as the only default for newly created Ingresses.
+apiVersion: helm.cattle.io/v1
+kind: HelmChartConfig
+metadata:
+  name: traefik
+  namespace: kube-system
+spec:
+  valuesContent: |-
+    ingressClass:
+      isDefaultClass: false

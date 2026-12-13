@@ -16,12 +16,11 @@ spec:
     tag: v0.9.1@sha256:e7526a4df44c779dfd70da6e46d9ec77b2d934fbafd1e7ebbcab75e4d49d8ac1
     port: 8080
   url: "kitchenowl.nikolaiathome.com"
-  localUrl: "kitchenowl.local.nikolaiathome.com"
   replicas: 1
+  # Use the separately managed Contour ingress: the cluster has multiple
+  # default ingress classes and an implicit class can select Traefik.
   ingress:
-    enabled: true
-    # socket.io (real-time sync) needs websocket passthrough
-    websocketRoutes: "/"
+    enabled: false
   externalVolumes:
     - name: data
       persistentVolumeClaim: kitchenowl-data
@@ -30,6 +29,9 @@ spec:
     TZ: "Europe/Copenhagen"
     # Public URL of the instance; used for CORS and links.
     FRONT_URL: "https://kitchenowl.nikolaiathome.com"
+    # Create users with manage.py rather than exposing first-user setup publicly.
+    DISABLE_ONBOARDING: "true"
+    OPEN_REGISTRATION: "false"
   envFromSecrets:
     JWT_SECRET_KEY:
       secretName: kitchenowl-jwt

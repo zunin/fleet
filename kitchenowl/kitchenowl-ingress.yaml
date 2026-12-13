@@ -1,0 +1,26 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: kitchenowl-public
+  namespace: kitchenowl
+  annotations:
+    cert-manager.io/cluster-issuer: cloudflare-issuer
+    projectcontour.io/websocket-routes: "/"
+    projectcontour.io/response-timeout: infinity
+spec:
+  ingressClassName: contour
+  tls:
+    - hosts:
+        - kitchenowl.nikolaiathome.com
+      secretName: kitchenowl-public-tls
+  rules:
+    - host: kitchenowl.nikolaiathome.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: kitchenowl-svc
+                port:
+                  number: 80
