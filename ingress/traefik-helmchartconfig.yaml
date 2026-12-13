@@ -6,6 +6,8 @@ metadata:
   name: traefik
   namespace: kube-system
 spec:
+  # Avoid the controller's default uninstall/reinstall remediation on failure.
+  failurePolicy: retry
   valuesContent: |-
     ingressClass:
       isDefaultClass: false

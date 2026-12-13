@@ -5,6 +5,9 @@ metadata:
   namespace: kitchenowl
   annotations:
     cert-manager.io/cluster-issuer: cloudflare-issuer
+    # Contour has not populated this Ingress's status.loadBalancer; publish
+    # its stable LAN address directly to CoreDNS via external-dns.
+    external-dns.alpha.kubernetes.io/target: 192.168.1.240
     projectcontour.io/websocket-routes: "/"
     projectcontour.io/response-timeout: infinity
 spec:
