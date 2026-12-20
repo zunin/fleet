@@ -32,6 +32,14 @@ spec:
           delay: 1
           user_agent: 'Hister'
 
+        extractors:
+          ytdlp:
+            enable: true
+            options:
+              timeout: 60
+              fetch_subtitles: true
+              sub_language: auto
+
         server:
           address: '0.0.0.0:4433'
           base_url: 'https://hister.nikolaiathome.com'
