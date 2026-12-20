@@ -24,6 +24,11 @@ reseal-hister-config:
 	@bash scripts/reseal.sh --manifest search/sealed-hister-config.yaml \
 		--name hister-config --namespace search --scope strict --key ACCESS_TOKEN
 
+reseal-kitchenowl-mcp:
+	@bash scripts/reseal.sh --manifest kitchenowl/kitchenowl-mcp-token.sealedsecret.yaml \
+		--name kitchenowl-mcp-token --namespace kitchenowl --scope namespace-wide \
+		--key KITCHENOWL_MCP_TOKEN
+
 reseal-lastfm-api:
 	@bash scripts/reseal.sh --manifest music/lastfm-api.sealedsecret.yaml \
 		--name lastfm-api --namespace music --scope namespace-wide --key apikey --key apisharedsecret
