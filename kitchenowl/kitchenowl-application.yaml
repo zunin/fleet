@@ -38,6 +38,9 @@ spec:
     JWT_SECRET_KEY:
       secretName: kitchenowl-jwt
       valuesKey: JWT_SECRET_KEY
+    KITCHENOWL_MCP_TOKEN:
+      secretName: kitchenowl-mcp-token
+      valuesKey: KITCHENOWL_MCP_TOKEN
   filebrowser:
     enabled: false
     port: 3929
