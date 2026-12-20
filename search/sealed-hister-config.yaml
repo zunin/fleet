@@ -38,7 +38,8 @@ spec:
             options:
               timeout: 60
               fetch_subtitles: true
-              sub_language: auto
+              # Try preferred languages when yt-dlp reports no original language.
+              sub_language: en,da
 
         server:
           address: '0.0.0.0:4433'
