@@ -32,6 +32,8 @@ spec:
     # Create users with manage.py rather than exposing first-user setup publicly.
     DISABLE_ONBOARDING: "true"
     OPEN_REGISTRATION: "false"
+    # Expose the stateless Streamable HTTP endpoint at /mcp.
+    KITCHENOWL_MCP_ENABLED: "true"
   envFromSecrets:
     JWT_SECRET_KEY:
       secretName: kitchenowl-jwt
