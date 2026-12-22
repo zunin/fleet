@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/jellyfin
     # renovate: datasource=docker depName=ghcr.io/zunin/jellyfin
-    tag: "12.4@sha256:dddf7c63c50fc817cfce84a59611830840b4243fd4ac5f0ddba79fc0130c7fdd"
+    tag: "12.4@sha256:60d30633bf461edae4082f5529475093da11eb499b81c42f6da3a71e334f96e3"
     port: 8096
   url: "video.nikolaiathome.com"
   localUrl: "video-copyparty.local.nikolaiathome.com"
