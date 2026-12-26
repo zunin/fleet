@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/kavita
     # renovate: datasource=docker depName=ghcr.io/zunin/kavita
-    tag: 0.9.1.4@sha256:016b1c38da3c875916e3c66a59c96f63b0f2b35a6001f7d529bd494b679ca389
+    tag: 0.9.1.4@sha256:d307f150c44854afd55591b254cd2c26c27c32ee405c4f5e1dc4fc9c8278f94d
     port: 5000
   url: "books.nikolaiathome.com"
   localUrl: "books-copyparty.local.nikolaiathome.com"
