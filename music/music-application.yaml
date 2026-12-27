@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/navidrome
     # renovate: datasource=docker depName=ghcr.io/zunin/navidrome
-    tag: 0.65.0@sha256:3d24feddd5ed499e4f64bbad8bf092126fee140815769764cf94d446fa7a1c2f
+    tag: 0.66.0@sha256:e4fbb0956086d68ecd43ba0da4ac27f1ba77e21b89e2a2564da5aa29da3bc0a3
     port: 4533
   url: "music.nikolaiathome.com"
   localUrl: "music-copyparty.local.nikolaiathome.com"
