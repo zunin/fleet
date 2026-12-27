@@ -9,7 +9,7 @@ spec:
   container:
     image: ghcr.io/zunin/gatus
     # renovate: datasource=docker depName=ghcr.io/zunin/gatus
-    tag: 5.38.0@sha256:6e6e363b466a1cd8c001187289e7b25e9a7a0d4b8d694f9781200b1952acd0e1
+    tag: 5.38.0@sha256:cafbe208c242f01bcc7ca425c103dfa18c5bb9b359093d7470c20c344ec39560
     port: 8080
   url: "gatus.nikolaiathome.com"
   externalVolumes:
