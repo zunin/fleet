@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/audiobookshelf
     # renovate: datasource=docker depName=ghcr.io/zunin/audiobookshelf
-    tag: 3.0.1@sha256:872f6a0b73d9e0942f3e5653c80e0b4a0809893cac4501f29a135faa250e04e7
+    tag: 3.0.1@sha256:1a85dc5d91d86816df40e604d5a2283005e8fb8302b6652d0df5cfac99c317b1
     port: 80
   url: "audiobook.nikolaiathome.com"
   localUrl: "audiobook-copyparty.local.nikolaiathome.com"
