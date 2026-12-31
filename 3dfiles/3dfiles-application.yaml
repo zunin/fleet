@@ -17,6 +17,7 @@ spec:
     port: 3214
   url: "3dfiles.nikolaiathome.com"
   replicas: 1
+  node: tangesoe
   ingress:
     enabled: true
   externalVolumes:
