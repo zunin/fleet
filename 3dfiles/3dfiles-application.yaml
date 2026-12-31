@@ -39,10 +39,11 @@ spec:
     enabled: false
     port: 3926
   resources:
-    memory: "1Gi"
+    memory: "2Gi"
     cpu: "0.25"
   runAsUser: 1000
   runAsNonRoot: false
   livenessProbePath: "/"
+  probeTimeoutSeconds: 10
   readOnlyRootFilesystem: false
   memoryBackedTmp: true
