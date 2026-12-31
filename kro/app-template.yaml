@@ -69,6 +69,7 @@ spec:
       livenessProbePath: string
       node: string | default="unset"
       readOnlyRootFilesystem: boolean | default=true
+      memoryBackedTmp: boolean | default=false
     status:
       deploymentConditions: ${deployment.status.conditions}
       availableReplicas: ${deployment.status.availableReplicas}
@@ -140,7 +141,7 @@ spec:
                 fsGroupChangePolicy: OnRootMismatch
               volumes: "${
                 [] 
-                + (schema.spec.readOnlyRootFilesystem ? [{
+                + (schema.spec.readOnlyRootFilesystem || schema.spec.?memoryBackedTmp.orValue(false) ? [{
                   'name': 'tmpdir',
                   'emptyDir': {
                     'medium': 'Memory'
@@ -188,7 +189,7 @@ spec:
                         'mountPath': v.containerMountPath,
                         'readOnly': v.readOnly
                       })
-                    + (schema.spec.readOnlyRootFilesystem ? [{
+                    + (schema.spec.readOnlyRootFilesystem || schema.spec.?memoryBackedTmp.orValue(false) ? [{
                       'name': 'tmpdir',
                       'mountPath': '/tmp'
                     }] : [])
