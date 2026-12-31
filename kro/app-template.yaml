@@ -43,6 +43,7 @@ spec:
         concurrency: integer | default=1
       ResourceLimit:
         memory: string | default=300Mi pattern="^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$"
+        memoryRequest: string | default="" pattern="^$|^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$"
         cpu: string | default=1 pattern="^([+-]?[0-9.]+)([eEinumkKMGTP]*[-+]?[0-9]*)$"
 
     spec:
@@ -238,7 +239,7 @@ spec:
                   },
                   'resources': {
                     'limits': {
-                      'memory': schema.spec.resources.memory
+                      'memory': schema.spec.resources.?memoryRequest.orValue(schema.spec.resources.memory)
                     },
                     'requests': {
                       'memory': schema.spec.resources.memory,
