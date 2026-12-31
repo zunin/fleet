@@ -239,10 +239,10 @@ spec:
                   },
                   'resources': {
                     'limits': {
-                      'memory': schema.spec.resources.?memoryRequest.orValue(schema.spec.resources.memory)
+                      'memory': schema.spec.resources.memory
                     },
                     'requests': {
-                      'memory': schema.spec.resources.memory,
+                      'memory': schema.spec.resources.?memoryRequest.orValue('') == '' ? schema.spec.resources.memory : schema.spec.resources.memoryRequest,
                       'cpu': schema.spec.resources.cpu
                     }
                   },
