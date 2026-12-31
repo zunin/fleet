@@ -70,6 +70,7 @@ spec:
       node: string | default="unset"
       readOnlyRootFilesystem: boolean | default=true
       memoryBackedTmp: boolean | default=false
+      probeTimeoutSeconds: integer | default=1
     status:
       deploymentConditions: ${deployment.status.conditions}
       availableReplicas: ${deployment.status.availableReplicas}
@@ -244,7 +245,8 @@ spec:
                       'cpu': schema.spec.resources.cpu
                     }
                   },
-                  'livenessProbe': {      
+                  'livenessProbe': {
+                   'timeoutSeconds': schema.spec.probeTimeoutSeconds,
                    'httpGet': {
                      'path': schema.spec.livenessProbePath,
                      'port': schema.spec.container.port
