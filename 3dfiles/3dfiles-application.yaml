@@ -31,6 +31,8 @@ spec:
     MULTIUSER: "enabled"
     PUID: "1000"
     PGID: "1000"
+    PUBLIC_HOSTNAME: "3dfiles.nikolaiathome.com"
+    HTTPS_ONLY: "enabled"
   envFromSecrets:
     SECRET_KEY_BASE:
       secretName: manyfold-secret-key
@@ -44,7 +46,7 @@ spec:
     cpu: "0.25"
   runAsUser: 1000
   runAsNonRoot: false
-  livenessProbePath: "/"
+  livenessProbePath: "/health"
   probeTimeoutSeconds: 10
   readOnlyRootFilesystem: false
   memoryBackedTmp: true
