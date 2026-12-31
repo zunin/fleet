@@ -40,6 +40,7 @@ spec:
     port: 3926
   resources:
     memory: "2Gi"
+    memoryRequest: "1Gi"
     cpu: "0.25"
   runAsUser: 1000
   runAsNonRoot: false
