@@ -30,6 +30,15 @@ spec:
     - name: jellyfin-server-cache
       persistentVolumeClaim: jellyfin-server-cache
       containerMountPath: /cache
+  deviceMounts:
+    - name: dri
+      hostPath: /dev/dri
+      mountPath: /dev/dri
+      type: Directory
+  supplementalGroups:
+    # Host groups on tangesoe owning /dev/dri/card1 (485) and /dev/dri/renderD128 (488)
+    - 485
+    - 488
   env:
     TZ: "Europe/Copenhagen"
     PUID: "5000"

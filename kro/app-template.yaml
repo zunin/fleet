@@ -33,6 +33,11 @@ spec:
         subPath: string | default=""
         items: "map[string]string | default={}"
         defaultMode: integer | default=420
+      DeviceMount:
+        name: string
+        hostPath: string
+        mountPath: string
+        type: string | default="Directory"
       FileBrowserConfig:
         enabled: boolean | default=true
         port: integer
@@ -61,6 +66,8 @@ spec:
       envFromConfigMaps: "[]string | default=[]"
       secretMounts: "[]SecretMount | default=[]"
       configMapMounts: "[]ConfigMapMount | default=[]"
+      deviceMounts: "[]DeviceMount | default=[]"
+      supplementalGroups: "[]integer | default=[]"
       filebrowser: FileBrowserConfig
       localUrl: string | default=""
       runAsUser: integer | default=1000
@@ -141,6 +148,7 @@ spec:
                 runAsNonRoot: ${schema.spec.runAsNonRoot} # hardcode to non-root. Redundant to above if Dockerfile is set USER 1000
                 fsGroup: ${schema.spec.runAsUser}
                 fsGroupChangePolicy: OnRootMismatch
+                supplementalGroups: ${schema.spec.supplementalGroups}
               volumes: "${
                 [] 
                 + (schema.spec.readOnlyRootFilesystem || schema.spec.?memoryBackedTmp.orValue(false) ? [{
@@ -178,6 +186,13 @@ spec:
                     'items': cm.?items.orValue({}).map(key, {'key': key, 'path': cm.items[key]})
                   }
                 })
+                + schema.spec.deviceMounts.map(dm, {
+                  'name': dm.name,
+                  'hostPath': {
+                    'path': dm.hostPath,
+                    'type': dm.?type.orValue('Directory')
+                  }
+                })
                 }"
               hostNetwork: false
               containers: "${
@@ -206,6 +221,10 @@ spec:
                       'mountPath': cm.mountPath,
                       'subPath': cm.?subPath.orValue(''),
                       'readOnly': true
+                    })
+                    + schema.spec.deviceMounts.map(dm, {
+                      'name': dm.name,
+                      'mountPath': dm.mountPath
                     }),
                   'env': [] + schema.spec.env.map(k, k).sort().map(envKey, 
                         {'name': envKey, 'value': schema.spec.env[envKey]}
