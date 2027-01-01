@@ -13,7 +13,7 @@ spec:
           containers:
             - name: renovate-bot
               # renovate: datasource=docker
-              image: ghcr.io/zunin/renovate:45.39.3@sha256:460ad5d4e046d04c64f0c3e718f5ad92069690d6de29a496a3737b15ee19883e
+              image: ghcr.io/zunin/renovate:45.39.3@sha256:94f6a19400702691cb78bfc8e4cacdbf652abef6c83b5efc65af013e58b03332
               # nix-images-built image: renovate + git/nix/nodejs/flux (the nix
               # manager's flake.lock lockFileMaintenance); rootless nix store
               # lives in the /tmp/renovate emptyDir, so rootfs stays writable.
