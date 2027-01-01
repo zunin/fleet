@@ -31,10 +31,6 @@ spec:
       persistentVolumeClaim: jellyfin-server-cache
       containerMountPath: /cache
   intelGpu: true
-  supplementalGroups:
-    # Host groups on tangesoe owning /dev/dri/card1 (485) and /dev/dri/renderD128 (488)
-    - 485
-    - 488
   env:
     TZ: "Europe/Copenhagen"
     PUID: "5000"
