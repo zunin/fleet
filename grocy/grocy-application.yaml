@@ -13,7 +13,7 @@ spec:
   container:
     image: ghcr.io/zunin/grocy
     # renovate: datasource=docker depName=ghcr.io/zunin/grocy
-    tag: 4.7.1@sha256:cd8cd47abf616cad99cefe78318eaac2bcd86a860ff03fe1121bef5460f52e01
+    tag: 4.8.1@sha256:a6bafb009448225354011a480c51a8df66dbe8cab7c0e786e9b442afc4c13554
     port: 8080
   url: "grocy.nikolaiathome.com"
   replicas: 1
