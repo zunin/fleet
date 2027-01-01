@@ -33,11 +33,6 @@ spec:
         subPath: string | default=""
         items: "map[string]string | default={}"
         defaultMode: integer | default=420
-      DeviceMount:
-        name: string
-        hostPath: string
-        mountPath: string
-        type: string | default="Directory"
       FileBrowserConfig:
         enabled: boolean | default=true
         port: integer
@@ -66,7 +61,7 @@ spec:
       envFromConfigMaps: "[]string | default=[]"
       secretMounts: "[]SecretMount | default=[]"
       configMapMounts: "[]ConfigMapMount | default=[]"
-      deviceMounts: "[]DeviceMount | default=[]"
+      intelGpu: boolean | default=false
       supplementalGroups: "[]integer | default=[]"
       filebrowser: FileBrowserConfig
       localUrl: string | default=""
@@ -186,13 +181,6 @@ spec:
                     'items': cm.?items.orValue({}).map(key, {'key': key, 'path': cm.items[key]})
                   }
                 })
-                + schema.spec.deviceMounts.map(dm, {
-                  'name': dm.name,
-                  'hostPath': {
-                    'path': dm.hostPath,
-                    'type': dm.?type.orValue('Directory')
-                  }
-                })
                 }"
               hostNetwork: false
               containers: "${
@@ -221,10 +209,6 @@ spec:
                       'mountPath': cm.mountPath,
                       'subPath': cm.?subPath.orValue(''),
                       'readOnly': true
-                    })
-                    + schema.spec.deviceMounts.map(dm, {
-                      'name': dm.name,
-                      'mountPath': dm.mountPath
                     }),
                   'env': [] + schema.spec.env.map(k, k).sort().map(envKey, 
                         {'name': envKey, 'value': schema.spec.env[envKey]}
@@ -257,13 +241,19 @@ spec:
                     'runAsGroup': schema.spec.runAsNonRoot ? schema.spec.runAsUser : 0
                   },
                   'resources': {
-                    'limits': {
-                      'memory': schema.spec.resources.memory
-                    },
-                    'requests': {
-                      'memory': schema.spec.resources.?memoryRequest.orValue('') == '' ? schema.spec.resources.memory : schema.spec.resources.memoryRequest,
-                      'cpu': schema.spec.resources.cpu
-                    }
+                    'limits': schema.spec.?intelGpu.orValue(false)
+                      ? {'memory': schema.spec.resources.memory, 'gpu.intel.com/i915': '1'}
+                      : {'memory': schema.spec.resources.memory},
+                    'requests': schema.spec.?intelGpu.orValue(false)
+                      ? {
+                          'memory': schema.spec.resources.?memoryRequest.orValue('') == '' ? schema.spec.resources.memory : schema.spec.resources.memoryRequest,
+                          'cpu': schema.spec.resources.cpu,
+                          'gpu.intel.com/i915': '1'
+                        }
+                      : {
+                          'memory': schema.spec.resources.?memoryRequest.orValue('') == '' ? schema.spec.resources.memory : schema.spec.resources.memoryRequest,
+                          'cpu': schema.spec.resources.cpu
+                        }
                   },
                   'livenessProbe': {
                    'timeoutSeconds': schema.spec.probeTimeoutSeconds,
